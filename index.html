@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microsoft PowerPoint — Working Guide</title>
+<meta name="description" content="Interactive PowerPoint guide: set the deck up properly, build slides fast, pick the right chart, and present without surprises.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0F2A3D; --body:#2B3B47; --muted:#63798A;
+  --paper:#FBFCFD; --panel:#F1F5F8; --rule:#D9E3EA;
+  --teal:#0E7C86; --teal-deep:#0A5C64; --teal-soft:#E8F2F3;
+  --amber:#8A5A12; --amber-bg:#FDF6E7; --amber-rule:#E5C583;
+  --red:#8C2F2F; --red-bg:#FBEEEE; --red-rule:#E0A9A9;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:112px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--body);
+  font-family:"Source Sans 3",system-ui,sans-serif;font-size:18px;line-height:1.6;
+  -webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;padding:0 24px 90px}
+
+.bar{position:sticky;top:0;z-index:30;background:rgba(251,252,253,.97);
+  backdrop-filter:blur(6px);border-bottom:1px solid var(--rule)}
+.barin{max-width:720px;margin:0 auto;padding:0 24px;display:flex;align-items:center;height:56px}
+.barnav{display:flex;overflow-x:auto;flex:1;align-items:center;scrollbar-width:none}
+.barnav::-webkit-scrollbar{display:none}
+.barnav a{display:inline-flex;align-items:center;margin-right:16px;color:var(--muted);
+  text-decoration:none;font-size:14.5px;white-space:nowrap;padding:4px 0;
+  border-bottom:2px solid transparent}
+.barnav a svg{width:15px;height:15px;margin-right:6px}
+.barnav a:last-child{margin-right:0}
+.barnav a:hover{color:var(--teal-deep)}
+.barnav a.on{color:var(--teal-deep);border-bottom-color:var(--teal);font-weight:600}
+
+header{padding:50px 0 28px}
+.eyebrow{font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+h1{font-family:Archivo,sans-serif;font-weight:800;font-size:clamp(32px,6.5vw,44px);
+  line-height:1.05;letter-spacing:-.025em;color:var(--ink);margin:0 0 12px}
+.sub{font-size:19.5px;color:var(--muted);margin:0 0 22px}
+
+h2{font-family:Archivo,sans-serif;font-weight:700;font-size:25px;letter-spacing:-.018em;
+  color:var(--ink);margin:52px 0 6px;scroll-margin-top:112px;padding-top:20px;
+  border-top:1px solid var(--rule);display:flex;align-items:center}
+h2 svg{width:25px;height:25px;flex:0 0 25px;margin-right:11px;color:var(--teal)}
+h3{font-family:Archivo,sans-serif;font-weight:700;font-size:18px;color:var(--ink);
+  margin:30px 0 4px;display:flex;align-items:center}
+h3 svg{width:18px;height:18px;flex:0 0 18px;margin-right:9px;color:var(--teal)}
+p{margin:0 0 14px}
+.intro{color:var(--muted);margin-bottom:18px}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+code{font-family:"IBM Plex Mono",monospace;font-size:.86em;font-weight:500;background:var(--panel);
+  color:var(--ink);border:1px solid var(--rule);border-radius:3px;padding:1px 5px;white-space:nowrap}
+kbd{font-family:"IBM Plex Mono",monospace;font-size:.82em;font-weight:500;background:#fff;
+  color:var(--ink);border:1px solid var(--rule);border-bottom-width:2px;border-radius:4px;
+  padding:1px 6px;white-space:nowrap}
+
+ul.b{margin:6px 0 16px;padding-left:20px}
+ul.b li{margin-bottom:7px}
+ul.b li::marker{color:var(--teal)}
+
+ul.il{list-style:none;margin:10px 0 18px;padding:0}
+ul.il li{position:relative;padding:11px 0 11px 46px;border-bottom:1px solid var(--rule)}
+ul.il li:first-child{border-top:1px solid var(--rule)}
+ul.il li > svg{position:absolute;left:4px;top:13px;width:20px;height:20px;color:var(--teal-deep)}
+
+ol.steps{list-style:none;counter-reset:s;margin:8px 0 18px;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding:9px 0 9px 40px;
+  border-bottom:1px solid var(--rule)}
+ol.steps li:first-child{border-top:1px solid var(--rule)}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:9px;width:24px;text-align:right;
+  font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--muted)}
+
+.path{display:flex;align-items:flex-start;margin:10px 0 16px;padding:11px 14px;
+  background:var(--teal-soft);border:1px solid #B7D6DA;border-radius:7px}
+.path svg{width:18px;height:18px;flex:0 0 18px;color:var(--teal-deep);margin:3px 10px 0 0}
+.path div{font-size:16.5px}
+
+.tw{overflow-x:auto;margin:12px 0 20px}
+table{border-collapse:collapse;width:100%;min-width:430px;font-size:15.5px}
+th{text-align:left;background:var(--ink);color:#fff;font-family:"IBM Plex Mono",monospace;
+  font-size:10.5px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;padding:9px 12px}
+td{padding:9px 12px;border-bottom:1px solid var(--rule);vertical-align:middle;line-height:1.45}
+tbody tr:nth-child(even){background:#F6F9FB}
+td:first-child{color:var(--ink);font-weight:600}
+table.keys td:first-child{font-family:"IBM Plex Mono",monospace;font-weight:500;
+  color:var(--teal-deep);white-space:nowrap;width:32%}
+
+.note{margin:18px 0;padding:13px 16px;background:var(--amber-bg);border:1px solid var(--amber-rule);
+  border-left:3px solid #C68C2A;border-radius:0 6px 6px 0;display:flex}
+.note.stop{background:var(--red-bg);border-color:var(--red-rule);border-left-color:var(--red)}
+.note.info{background:var(--panel);border-color:var(--rule);border-left-color:var(--teal)}
+.note > svg{width:19px;height:19px;flex:0 0 19px;color:var(--amber);margin:3px 11px 0 0}
+.note.stop > svg{color:var(--red)}
+.note.info > svg{color:var(--teal-deep)}
+.note .nb{flex:1}
+.note strong.lbl{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--amber);margin-bottom:4px}
+.note.stop strong.lbl{color:var(--red)}
+.note.info strong.lbl{color:var(--teal-deep)}
+.note p{margin:0;font-size:16.5px}
+.note p + p{margin-top:7px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0 20px}
+.card{border:1px solid var(--rule);border-radius:9px;padding:14px 15px;background:#fff}
+.card svg{width:20px;height:20px;color:var(--teal-deep);margin-bottom:7px}
+.card b{display:block;font-family:Archivo,sans-serif;font-size:16px;color:var(--ink);margin-bottom:3px}
+.card span{font-size:15.5px;color:var(--muted)}
+
+/* ---- interactive panels ---- */
+.tool{margin:16px 0 22px;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:#fff}
+.tool .th{display:flex;align-items:center;padding:12px 16px;background:var(--panel);
+  border-bottom:1px solid var(--rule)}
+.tool .th svg{width:18px;height:18px;margin-right:9px;color:var(--teal-deep)}
+.tool .th b{font-family:Archivo,sans-serif;font-size:15.5px;color:var(--ink)}
+.tool .tb{padding:16px}
+.fld{display:flex;flex-direction:column}
+.fld label{margin-bottom:4px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;
+  font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+.fld select{font-family:"Source Sans 3",sans-serif;font-size:15.5px;padding:8px 10px;
+  border:1px solid var(--rule);border-radius:6px;background:#fff;color:var(--ink);width:100%}
+.fld select:focus{outline:2px solid var(--teal);border-color:var(--teal)}
+
+.answer{margin-top:14px;padding:14px 15px;background:var(--teal-soft);
+  border:1px solid #B7D6DA;border-radius:8px}
+.answer .pick{display:flex;align-items:center;margin-bottom:6px}
+.answer .pick svg{width:20px;height:20px;margin-right:9px;color:var(--teal-deep)}
+.answer .pick b{font-family:Archivo,sans-serif;font-size:19px;color:var(--ink)}
+.answer p{margin:0;font-size:16.5px}
+.answer p.warn{margin-top:8px;color:var(--amber);font-size:15.5px}
+.answer.idle{background:var(--panel);border-color:var(--rule);color:var(--muted)}
+
+/* checklist */
+.chk-list{list-style:none;margin:0;padding:0}
+.chk-list li{border-bottom:1px solid var(--rule)}
+.chk-list li:last-child{border-bottom:none}
+.chk-list label{display:flex;align-items:flex-start;padding:11px 4px;cursor:pointer;font-size:16.5px}
+.chk-list input{width:17px;height:17px;margin:4px 12px 0 0;flex:0 0 17px;
+  accent-color:var(--teal);cursor:pointer}
+.chk-list label span{flex:1}
+.chk-list input:checked + span{color:var(--muted);text-decoration:line-through}
+.prog{display:flex;align-items:center;padding:11px 16px;border-top:1px solid var(--rule);
+  background:var(--panel)}
+.prog .track{flex:1;height:7px;background:#DCE6EC;border-radius:4px;overflow:hidden;margin-right:12px}
+.prog .fill{height:100%;width:0;background:var(--teal);border-radius:4px;transition:width .2s ease}
+.prog b{font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--teal-deep);
+  white-space:nowrap}
+.prog .reset{margin-left:12px;border:1px solid var(--rule);background:#fff;border-radius:5px;
+  cursor:pointer;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--muted);
+  padding:4px 9px}
+.prog .reset:hover{color:var(--teal-deep);border-color:#A9C6CE}
+
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);
+  color:var(--muted);font-size:15px}
+
+@media (max-width:640px){
+  body{font-size:17px}
+  .wrap,.barin{padding-left:18px;padding-right:18px}
+}
+@media print{
+  .bar,.prog .reset{display:none}
+  body{font-size:11pt}
+  h2{page-break-after:avoid}
+  ol.steps li,.note,table,.card,.tool{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<svg style="display:none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <symbol id="i-slide" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="1.5"/><path d="M12 16.5V20M8.5 20h7"/></symbol>
+  <symbol id="i-master" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="1.5"/><path d="M3 8.5h18M7.5 12h6M7.5 15h9"/></symbol>
+  <symbol id="i-text" viewBox="0 0 24 24"><path d="M5 6V4.5h14V6M12 4.5V19M9 19h6"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.6"/><path d="M3 16l5-4 4.5 4 3-2.5L21 17"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V4"/><path d="M4 20h16"/><rect x="7.5" y="12" width="3" height="5"/><rect x="13" y="8" width="3" height="9"/><rect x="18" y="14" width="0.1" height="3"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M10 8.5l6 3.5-6 3.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.01M4.5 12h.01M4.5 17.5h.01"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="2"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4 2.5 20.5h19z"/><path d="M12 10v4.5M12 17.6v.1"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2-1 2-1.8s-.6-1.2-.6-2c0-.8.6-1.4 1.5-1.4h1.6A4 4 0 0 0 20.5 11c0-4.1-3.8-7.5-8.5-7.5z"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10" r="1.2"/></symbol>
+  <symbol id="i-align" viewBox="0 0 24 24"><path d="M12 3v18"/><rect x="5" y="6" width="14" height="4" rx="1"/><rect x="7.5" y="14" width="9" height="4" rx="1"/></symbol>
+  <symbol id="i-crop" viewBox="0 0 24 24"><path d="M6.5 2.5v15h15"/><path d="M2.5 6.5h15v15"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13.5a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1.5 1.5"/><path d="M14 10.5a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5L12.5 17"/></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 3H7a1.5 1.5 0 0 0-1.5 1.5v15A1.5 1.5 0 0 0 7 21h10a1.5 1.5 0 0 0 1.5-1.5V7.5z"/><path d="M14 3v4.5h4.5M9 13h6M9 16.5h4"/></symbol>
+  <symbol id="i-font" viewBox="0 0 24 24"><path d="M5 19 11 5l6 14M7.5 14.5h7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5.5l3.5 2"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.8-6 10-6 10 6 10 6-3.8 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 5.5H5.5a2 2 0 0 0-2 2v10"/></symbol>
+  <symbol id="i-line" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><path d="M6.5 15l4-5 3.5 3 5-7"/></symbol>
+  <symbol id="i-bar" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="6" y="6" width="11" height="3"/><rect x="6" y="11" width="7" height="3"/><rect x="6" y="16" width="9" height="3"/></symbol>
+  <symbol id="i-col" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="11" width="3" height="7"/><rect x="12" y="7" width="3" height="11"/><rect x="17" y="14" width="3" height="4"/></symbol>
+  <symbol id="i-stack" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><rect x="7" y="12" width="3.5" height="6"/><rect x="7" y="8" width="3.5" height="4"/><rect x="14" y="14" width="3.5" height="4"/><rect x="14" y="9" width="3.5" height="5"/></symbol>
+  <symbol id="i-scatter" viewBox="0 0 24 24"><path d="M4 20V4M4 20h16"/><circle cx="8" cy="15" r="1.3"/><circle cx="11" cy="11" r="1.3"/><circle cx="14" cy="12.5" r="1.3"/><circle cx="17" cy="7.5" r="1.3"/></symbol>
+  <symbol id="i-num" viewBox="0 0 24 24"><path d="M7 8.5 9.5 6.5V18"/><path d="M14 9a2.5 2.5 0 1 1 4.4 1.6L14 18h5"/></symbol>
+  <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3 9.5h18M3 14.5h18M9.5 5v14"/></symbol>
+</svg>
+
+<div class="bar">
+  <div class="barin">
+    <nav class="barnav" aria-label="Sections">
+      <a href="#setup"><svg class="i"><use href="#i-master" xlink:href="#i-master"/></svg>Set up</a>
+      <a href="#build"><svg class="i"><use href="#i-slide" xlink:href="#i-slide"/></svg>Build</a>
+      <a href="#visuals"><svg class="i"><use href="#i-image" xlink:href="#i-image"/></svg>Visuals</a>
+      <a href="#charts"><svg class="i"><use href="#i-chart" xlink:href="#i-chart"/></svg>Charts</a>
+      <a href="#present"><svg class="i"><use href="#i-play" xlink:href="#i-play"/></svg>Present</a>
+      <a href="#finish"><svg class="i"><use href="#i-check" xlink:href="#i-check"/></svg>Finish</a>
+      <a href="#ref"><svg class="i"><use href="#i-key" xlink:href="#i-key"/></svg>Reference</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Training guide</p>
+  <h1>Microsoft PowerPoint</h1>
+  <p class="sub">Set the deck up once so it stays consistent, build slides fast, pick the right chart, and present without surprises.</p>
+  <div class="note info">
+    <svg class="i"><use href="#i-master" xlink:href="#i-master"/></svg>
+    <div class="nb">
+      <strong class="lbl">The one habit that matters</strong>
+      <p>Almost every messy deck comes from formatting slides one at a time. Set the Slide Master first and use layouts, and the deck stays consistent on its own — including the slides someone else adds later.</p>
+    </div>
+  </div>
+</header>
+
+<h2 id="setup"><svg class="i"><use href="#i-master" xlink:href="#i-master"/></svg>Set the deck up</h2>
+
+<h3><svg class="i"><use href="#i-slide" xlink:href="#i-slide"/></svg>Slide size</h3>
+<p>Check this before you build anything. Changing it later stretches every image and reflows every slide.</p>
+<div class="path">
+  <svg class="i"><use href="#i-slide" xlink:href="#i-slide"/></svg>
+  <div><strong>Design</strong> › <strong>Slide Size</strong> › <strong>Widescreen (16:9)</strong></div>
+</div>
+<p>16:9 matches almost every screen and projector. Use 4:3 only if you know the room needs it.</p>
+
+<h3><svg class="i"><use href="#i-master" xlink:href="#i-master"/></svg>Slide Master</h3>
+<p>The master holds the fonts, colours, logo and placeholder positions for the whole deck. Change it once and every slide follows.</p>
+<div class="path">
+  <svg class="i"><use href="#i-master" xlink:href="#i-master"/></svg>
+  <div><strong>View</strong> › <strong>Slide Master</strong>. Edit the top slide in the left panel to change everything; edit one below it to change just that layout.</div>
+</div>
+<ul class="il">
+  <li><svg class="i"><use href="#i-font" xlink:href="#i-font"/></svg>Set the heading and body fonts here, not on individual slides.</li>
+  <li><svg class="i"><use href="#i-palette" xlink:href="#i-palette"/></svg>Set theme colours here too, so charts and shapes pick them up automatically.</li>
+  <li><svg class="i"><use href="#i-image" xlink:href="#i-image"/></svg>Put the logo on the master once rather than pasting it onto every slide.</li>
+  <li><svg class="i"><use href="#i-slide" xlink:href="#i-slide"/></svg>Close with <strong>Close Master View</strong> to get back to your slides.</li>
+</ul>
+
+<h3><svg class="i"><use href="#i-list" xlink:href="#i-list"/></svg>Slide numbers and footers</h3>
+<div class="path">
+  <svg class="i"><use href="#i-list" xlink:href="#i-list"/></svg>
+  <div><strong>Insert</strong> › <strong>Header &amp; Footer</strong> › tick <strong>Slide number</strong> › <strong>Apply to All</strong></div>
+</div>
+<p>Tick "Don't show on title slide" as well. Numbers matter more than people expect — they're how someone asks a question about slide 14.</p>
+
+<h2 id="build"><svg class="i"><use href="#i-slide" xlink:href="#i-slide"/></svg>Build the slides</h2>
+
+<h3><svg class="i"><use href="#i-slide" xlink:href="#i-slide"/></svg>Use layouts, not blank text boxes</h3>
+<p><strong>Home</strong> › <strong>Layout</strong> gives you slides with proper placeholders. Text typed into a placeholder inherits the master's formatting, stays aligned with every other slide, and shows up in Outline view. Text in a hand-drawn box does none of that.</p>
+
+<h3><svg class="i"><use href="#i-text" xlink:href="#i-text"/></svg>Writing the content fast</h3>
+<div class="path">
+  <svg class="i"><use href="#i-list" xlink:href="#i-list"/></svg>
+  <div><strong>View</strong> › <strong>Outline View</strong> — type or paste your whole structure as text, and PowerPoint builds the slides. <kbd>Tab</kbd> demotes a line to a bullet, <kbd>Shift</kbd>+<kbd>Tab</kbd> promotes it to a new slide title.</div>
+</div>
+<p>Far faster than clicking into each slide, and it forces you to think about the argument before the decoration.</p>
+
+<div class="note">
+  <svg class="i"><use href="#i-warn" xlink:href="#i-warn"/></svg>
+  <div class="nb">
+    <strong class="lbl">If the text won't fit, the slide is wrong</strong>
+    <p>Shrinking the font to squeeze in another line is the most common way a deck becomes unreadable. Split it into two slides, cut the words, or move the detail into the notes.</p>
+    <p>A rough floor: nothing below 18pt on a slide that will be projected.</p>
+  </div>
+</div>
+
+<h3><svg class="i"><use href="#i-align" xlink:href="#i-align"/></svg>Getting things lined up</h3>
+<ul class="il">
+  <li><svg class="i"><use href="#i-align" xlink:href="#i-align"/></svg><strong>Align</strong> — select several objects, then <strong>Shape Format</strong> › <strong>Align</strong>. Use <em>Distribute Horizontally</em> for even spacing rather than dragging by eye.</li>
+  <li><svg class="i"><use href="#i-copy" xlink:href="#i-copy"/></svg><strong>Duplicate</strong> with <kbd>Ctrl</kbd>+<kbd>D</kbd> so the copy matches exactly, instead of drawing a second shape.</li>
+  <li><svg class="i"><use href="#i-palette" xlink:href="#i-palette"/></svg><strong>Format Painter</strong> — <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>C</kbd> to copy formatting, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd> to apply it.</li>
+  <li><svg class="i"><use href="#i-eye" xlink:href="#i-eye"/></svg><strong>Selection Pane</strong> — <kbd>Alt</kbd>+<kbd>F10</kbd> lists every object on the slide, so you can pick one hiding behind another.</li>
+  <li><svg class="i"><use href="#i-list" xlink:href="#i-list"/></svg><strong>Sections</strong> — right-click between slides › <strong>Add Section</strong>. Essential once a deck passes about 20 slides.</li>
+</ul>
+
+<h2 id="visuals"><svg class="i"><use href="#i-image" xlink:href="#i-image"/></svg>Images and tables</h2>
+
+<h3><svg class="i"><use href="#i-crop" xlink:href="#i-crop"/></svg>Images</h3>
+<ul class="il">
+  <li><svg class="i"><use href="#i-crop" xlink:href="#i-crop"/></svg><strong>Crop, don't stretch.</strong> Drag a <em>corner</em> handle to resize — a side handle distorts faces and logos. To change the shape of the image, use <strong>Picture Format</strong> › <strong>Crop</strong>.</li>
+  <li><svg class="i"><use href="#i-image" xlink:href="#i-image"/></svg><strong>Crop to Shape</strong> under the Crop dropdown turns a photo into a circle or rounded rectangle without editing the file.</li>
+  <li><svg class="i"><use href="#i-pdf" xlink:href="#i-pdf"/></svg><strong>Compress Pictures</strong> (Picture Format tab) shrinks a bloated file. Untick "Apply only to this picture" to do the whole deck at once.</li>
+  <li><svg class="i"><use href="#i-eye" xlink:href="#i-eye"/></svg><strong>Alt text</strong> — right-click › <strong>View Alt Text</strong>. Needed if the deck goes to anyone using a screen reader.</li>
+</ul>
+
+<div class="note">
+  <svg class="i"><use href="#i-warn" xlink:href="#i-warn"/></svg>
+  <div class="nb">
+    <strong class="lbl">Screenshots go blurry</strong>
+    <p>A screenshot scaled up past its real size looks soft on a projector. Capture it larger than you need, or crop to the part that matters rather than enlarging the whole thing.</p>
+  </div>
+</div>
+
+<h3><svg class="i"><use href="#i-table" xlink:href="#i-table"/></svg>Tables</h3>
+<p>A table on a slide should be readable from the back of the room, which means roughly five columns and eight rows at most. Anything bigger belongs in a handout or an appendix slide.</p>
+<ul class="b">
+  <li>Strip the heavy default borders — light horizontal rules only.</li>
+  <li>Right-align numbers so the digits line up.</li>
+  <li>Bold or colour the one figure you're actually talking about.</li>
+</ul>
+
+<h2 id="charts"><svg class="i"><use href="#i-chart" xlink:href="#i-chart"/></svg>Charts</h2>
+<p class="intro">Picking the wrong chart type is the fastest way to lose an audience. Answer one question:</p>
+
+<div class="tool">
+  <div class="th"><svg class="i"><use href="#i-chart" xlink:href="#i-chart"/></svg><b>Which chart should I use?</b></div>
+  <div class="tb">
+    <div class="fld">
+      <label for="c-what">What are you showing?</label>
+      <select id="c-what">
+        <option value="">Choose one…</option>
+        <option value="time">How something changed over time</option>
+        <option value="compare">A comparison between items</option>
+        <option value="rank">A ranking, best to worst</option>
+        <option value="parts">Parts that add up to a whole</option>
+        <option value="partstime">Parts of a whole, changing over time</option>
+        <option value="relation">Whether two numbers move together</option>
+        <option value="single">One key figure</option>
+        <option value="detail">Exact values people will read off</option>
+      </select>
+    </div>
+    <div class="answer idle" id="c-out">
+      <p>Pick an option and the recommendation appears here.</p>
+    </div>
+  </div>
+</div>
+
+<h3><svg class="i"><use href="#i-link" xlink:href="#i-link"/></svg>Bringing a chart in from Excel</h3>
+<p>Copy the chart in Excel, then in PowerPoint use <strong>Paste Special</strong> — the option you choose matters.</p>
+<div class="tw">
+<table>
+<thead><tr><th>Paste as</th><th>What happens</th></tr></thead>
+<tbody>
+<tr><td>Picture</td><td>A flat image. Never changes, never breaks. Best when the deck is going outside your team.</td></tr>
+<tr><td>Embed workbook</td><td>The data travels inside the deck. Editable, but the file gets bigger.</td></tr>
+<tr><td>Link data</td><td>Stays connected to the Excel file. Updates when the source changes — and breaks if that file is moved or renamed.</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="note stop">
+  <svg class="i"><use href="#i-warn" xlink:href="#i-warn"/></svg>
+  <div class="nb">
+    <strong class="lbl">Linked charts break in transit</strong>
+    <p>A linked chart looks for the original spreadsheet on your machine. Email the deck and the recipient sees stale numbers, or a prompt they can't resolve.</p>
+    <p>Link while you're still drafting. Convert to pictures before sending.</p>
+  </div>
+</div>
+
+<h3><svg class="i"><use href="#i-eye" xlink:href="#i-eye"/></svg>Making a chart readable</h3>
+<ul class="b">
+  <li>Delete the gridlines and the chart border. They add nothing at a distance.</li>
+  <li>Add data labels and drop the value axis — people read the number, not the scale.</li>
+  <li>Sort the bars. An unsorted bar chart makes the reader do the ranking themselves.</li>
+  <li>Start column and bar charts at zero, or differences look bigger than they are.</li>
+  <li>Grey out everything except the series you're talking about.</li>
+</ul>
+
+<h2 id="present"><svg class="i"><use href="#i-play" xlink:href="#i-play"/></svg>Presenting</h2>
+
+<h3><svg class="i"><use href="#i-eye" xlink:href="#i-eye"/></svg>Presenter View</h3>
+<p>Shows your notes, the next slide and a timer on your screen, while the audience sees only the slide. Turn it on under <strong>Slide Show</strong> › <strong>Use Presenter View</strong>.</p>
+<p>To practise it without a second screen, press <kbd>Alt</kbd>+<kbd>F5</kbd>.</p>
+
+<h3><svg class="i"><use href="#i-key" xlink:href="#i-key"/></svg>During the show</h3>
+<div class="tw">
+<table class="keys">
+<thead><tr><th>Key</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td>F5</td><td>Start from the beginning</td></tr>
+<tr><td>Shift + F5</td><td>Start from the current slide</td></tr>
+<tr><td>B</td><td>Blank the screen to black — useful for a discussion</td></tr>
+<tr><td>W</td><td>Blank to white</td></tr>
+<tr><td>number + Enter</td><td>Jump straight to that slide</td></tr>
+<tr><td>Esc</td><td>End the show</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>B</strong> is the one worth remembering. When a question pulls the room away from the slide, blanking the screen puts attention back on the conversation.</p>
+
+<h3><svg class="i"><use href="#i-clock" xlink:href="#i-clock"/></svg>Timing and notes</h3>
+<ul class="il">
+  <li><svg class="i"><use href="#i-clock" xlink:href="#i-clock"/></svg><strong>Rehearse Timings</strong> (Slide Show tab) runs through the deck and records how long you spend on each slide. It usually reveals you have twice the material you need.</li>
+  <li><svg class="i"><use href="#i-text" xlink:href="#i-text"/></svg><strong>Notes</strong> go in the pane below the slide. Put the detail there and keep the slide itself sparse.</li>
+  <li><svg class="i"><use href="#i-play" xlink:href="#i-play"/></svg><strong>Animations</strong> — one purpose only, revealing things in sequence. Anything that spins or bounces costs you credibility.</li>
+</ul>
+
+<h2 id="finish"><svg class="i"><use href="#i-check" xlink:href="#i-check"/></svg>Before you send it</h2>
+
+<div class="tool">
+  <div class="th"><svg class="i"><use href="#i-check" xlink:href="#i-check"/></svg><b>Pre-send checklist</b></div>
+  <ul class="chk-list" id="cl">
+    <li><label><input type="checkbox"><span><strong>Run the spell check.</strong> <kbd>F7</kbd>. A typo in a heading is the thing people remember.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>View it in Slide Sorter</strong> (View tab) and check every slide looks like it belongs to the same deck.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Convert linked charts to pictures</strong> if the deck is leaving your machine.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Check the smallest text</strong> is still readable when you step back from the screen.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Embed the fonts</strong> — File › Options › Save › <em>Embed fonts in the file</em>. Otherwise an unusual font is substituted on someone else's machine and the layout shifts.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Compress the pictures</strong> if the file is over about 10 MB.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Run the Accessibility Checker</strong> — Review › Check Accessibility.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Export a PDF</strong> — File › Export › Create PDF/XPS. Send this when nobody needs to edit it; it looks identical everywhere.</span></label></li>
+    <li><label><input type="checkbox"><span><strong>Open the PDF and look at it.</strong> Fonts and cropping problems show up here that you'd miss in edit mode.</span></label></li>
+  </ul>
+  <div class="prog">
+    <div class="track"><div class="fill" id="cl-fill"></div></div>
+    <b id="cl-count">0 of 9</b>
+    <button type="button" class="reset" id="cl-reset">Reset</button>
+  </div>
+</div>
+
+<h2 id="ref"><svg class="i"><use href="#i-key" xlink:href="#i-key"/></svg>Quick reference</h2>
+
+<h3><svg class="i"><use href="#i-key" xlink:href="#i-key"/></svg>Shortcuts</h3>
+<div class="tw">
+<table class="keys">
+<thead><tr><th>Keys</th><th>Does</th></tr></thead>
+<tbody>
+<tr><td>Ctrl + M</td><td>New slide</td></tr>
+<tr><td>Ctrl + D</td><td>Duplicate the selected object or slide</td></tr>
+<tr><td>Ctrl + Shift + C / V</td><td>Copy / paste formatting</td></tr>
+<tr><td>Ctrl + G / Ctrl + Shift + G</td><td>Group / ungroup</td></tr>
+<tr><td>Alt + F10</td><td>Selection Pane</td></tr>
+<tr><td>Ctrl + Shift + &gt; / &lt;</td><td>Grow / shrink font</td></tr>
+<tr><td>Shift + drag corner</td><td>Resize keeping proportions</td></tr>
+<tr><td>Alt + drag</td><td>Move freely, ignoring the snap grid</td></tr>
+<tr><td>F5 / Shift + F5</td><td>Present from start / current slide</td></tr>
+<tr><td>Alt + F5</td><td>Presenter View without a second screen</td></tr>
+<tr><td>F7</td><td>Spell check</td></tr>
+<tr><td>Ctrl + Z</td><td>Undo</td></tr>
+</tbody>
+</table>
+</div>
+
+<h3><svg class="i"><use href="#i-warn" xlink:href="#i-warn"/></svg>The five things that spoil a deck</h3>
+<ul class="il">
+  <li><svg class="i"><use href="#i-text" xlink:href="#i-text"/></svg><strong>Too much text.</strong> If you're reading it aloud, it belongs in the notes.</li>
+  <li><svg class="i"><use href="#i-master" xlink:href="#i-master"/></svg><strong>Formatting slide by slide</strong> instead of using the master. It never stays consistent.</li>
+  <li><svg class="i"><use href="#i-link" xlink:href="#i-link"/></svg><strong>Linked charts</strong> that break the moment the deck is emailed.</li>
+  <li><svg class="i"><use href="#i-crop" xlink:href="#i-crop"/></svg><strong>Stretched images.</strong> Drag corners, never sides.</li>
+  <li><svg class="i"><use href="#i-play" xlink:href="#i-play"/></svg><strong>Animation for its own sake.</strong> Reveal in sequence, or don't animate.</li>
+</ul>
+
+<footer>
+  Written for PowerPoint in Microsoft 365 on Windows. Menu names are broadly the same in 2019 and
+  2021; some ribbon positions and a few options differ on Mac.
+</footer>
+
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* scroll spy */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.barnav a'));
+  var secs = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
+  function spy(){
+    var best = -1;
+    secs.forEach(function(el,i){ if(el && el.getBoundingClientRect().top <= 150) best = i; });
+    links.forEach(function(a,i){ a.classList.toggle('on', i === best); });
+  }
+  var t=false;
+  window.addEventListener('scroll', function(){
+    if(!t){ t=true; requestAnimationFrame(function(){ spy(); t=false; }); }
+  }, {passive:true});
+  spy();
+
+  /* chart picker */
+  var picks = {
+    time:      {icon:'i-line',    name:'Line chart',
+                why:'Time runs left to right and the line shows the shape of the change. Use a column chart instead if you only have three or four periods.',
+                warn:''},
+    compare:   {icon:'i-col',     name:'Column chart',
+                why:'One column per item, read side by side. Switch to a bar chart if the labels are long — horizontal labels stay readable.',
+                warn:'Start the value axis at zero, or the gaps look bigger than they are.'},
+    rank:      {icon:'i-bar',     name:'Bar chart, sorted',
+                why:'Horizontal bars sorted longest to shortest. The order does the work, so the audience does not have to compare heights themselves.',
+                warn:''},
+    parts:     {icon:'i-stack',   name:'Stacked bar — or a pie, if there are few slices',
+                why:'A single stacked bar shows the split without the guesswork pie charts create. A pie is fine for three or four slices and poor beyond that.',
+                warn:'People cannot compare angles accurately. If exact shares matter, label them.'},
+    partstime: {icon:'i-stack',   name:'Stacked column chart',
+                why:'One column per period, split into its components. Shows both the total and the mix changing together.',
+                warn:'Only the bottom segment sits on a flat baseline, so the ones above are hard to compare precisely.'},
+    relation:  {icon:'i-scatter', name:'Scatter chart',
+                why:'Each dot is one item positioned by two values. Clustering or a diagonal trend shows whether the two move together.',
+                warn:'A pattern here is not proof that one causes the other.'},
+    single:    {icon:'i-num',     name:'No chart — just the number',
+                why:'One large figure with a short label beats any chart. A chart of a single value adds decoration and removes clarity.',
+                warn:''},
+    detail:    {icon:'i-table',   name:'A table, not a chart',
+                why:'Charts show shape; tables show values. If people need to read exact figures, give them a table — and highlight the one that matters.',
+                warn:'Keep it to about five columns and eight rows on a projected slide.'}
+  };
+
+  var sel = document.getElementById('c-what'), out = document.getElementById('c-out');
+  function esc(s){ return s.replace(/[&<>"]/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  sel.addEventListener('change', function(){
+    var p = picks[sel.value];
+    if(!p){
+      out.className = 'answer idle';
+      out.innerHTML = '<p>Pick an option and the recommendation appears here.</p>';
+      return;
+    }
+    out.className = 'answer';
+    out.innerHTML =
+      '<div class="pick"><svg class="i"><use href="#'+p.icon+'" xlink:href="#'+p.icon+'"/></svg>' +
+      '<b>'+esc(p.name)+'</b></div>' +
+      '<p>'+esc(p.why)+'</p>' +
+      (p.warn ? '<p class="warn">'+esc(p.warn)+'</p>' : '');
+  });
+
+  /* checklist */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('#cl input'));
+  var fill = document.getElementById('cl-fill'), count = document.getElementById('cl-count');
+  function tally(){
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    count.textContent = done + ' of ' + boxes.length;
+    fill.style.width = (done / boxes.length * 100) + '%';
+  }
+  boxes.forEach(function(b){ b.addEventListener('change', tally); });
+  document.getElementById('cl-reset').addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    tally();
+  });
+  tally();
+})();
+</script>
+</body>
+</html>
